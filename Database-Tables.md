@@ -1,6 +1,6 @@
 
 
-![image](https://user-images.githubusercontent.com/44027393/184838350-ed0b6805-5f24-47ca-bca0-d0451df7fd3c.png)
+![image](https://user-images.githubusercontent.com/44027393/184838979-f8860b9c-792b-4df9-bbdd-e7ccb5623234.png)
 
 
 https://dbdiagram.io/d
@@ -33,8 +33,8 @@ CREATE TABLE `company_type` (
   `last_modified_at` timestamp
 );
 
-ALTER TABLE `member` ADD FOREIGN KEY (`company_type_id`) REFERENCES `company_location` (`location_id`);
+ALTER TABLE `member` ADD FOREIGN KEY (`company_location_id`) REFERENCES `company_location` (`location_id`);
 
-ALTER TABLE `member` ADD FOREIGN KEY (`company_location_id`) REFERENCES `company_type` (`company_type_id`);
+ALTER TABLE `member` ADD FOREIGN KEY (`company_type_id`) REFERENCES `company_type` (`company_type_id`);
 
 ```
