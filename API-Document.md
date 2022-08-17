@@ -6,15 +6,16 @@
 <ul class="sectlevel1">
 <li><a href="#_다수_회원_정보_조회">1. 다수 회원 정보 조회</a>
 <ul class="sectlevel2">
-<li><a href="#_정상_요청">1.1. 정상 요청</a></li>
+<li><a href="#_200_ok">1.1. 200 OK</a></li>
 <li><a href="#_400_miss_query_parameter">1.2. 400 MISS QUERY PARAMETER</a></li>
 <li><a href="#_404_not_found">1.3. 404 NOT FOUND</a></li>
 </ul>
 </li>
 <li><a href="#_다수_회원_정보_검색_조회">2. 다수 회원 정보 검색 조회</a>
 <ul class="sectlevel2">
-<li><a href="#_정상_요청_2">2.1. 정상 요청</a></li>
+<li><a href="#_200_ok_2">2.1. 200 OK</a></li>
 <li><a href="#_400_error">2.2. 400 ERROR</a></li>
+<li><a href="#_404_not_found_2">2.3. 404 NOT FOUND</a></li>
 </ul>
 </li>
 </ul>
@@ -34,7 +35,7 @@
 <h2 id="_다수_회원_정보_조회">1. 다수 회원 정보 조회</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_정상_요청">1.1. 정상 요청</h3>
+<h3 id="_200_ok">1.1. 200 OK</h3>
 <div class="listingblock">
 <div class="title">http-request</div>
 <div class="content">
@@ -276,7 +277,7 @@ Content-Length: 55
 <h2 id="_다수_회원_정보_검색_조회">2. 다수 회원 정보 검색 조회</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_정상_요청_2">2.1. 정상 요청</h3>
+<h3 id="_200_ok_2">2.1. 200 OK</h3>
 <div class="listingblock">
 <div class="title">http-request</div>
 <div class="content">
@@ -435,7 +436,7 @@ Content-Length: 478
 <div class="listingblock">
 <div class="title">http-request</div>
 <div class="content">
-<pre class="prettyprint highlight nowrap"><code data-lang="http">GET /v1/users?page=1 HTTP/1.1
+<pre class="prettyprint highlight nowrap"><code data-lang="http">GET /v1/users/search?size=10&amp;class1=%EC%84%9C%EC%9A%B8%EC%8B%9C&amp;type=%EA%B5%90%EC%9C%A1%EA%B3%84 HTTP/1.1
 Content-Type: application/json;charset=UTF-8
 Host: localhost:8080</code></pre>
 </div>
@@ -449,7 +450,7 @@ Content-Length: 119
 
 {
   "status" : 400,
-  "message" : "Required request parameter 'size' for method parameter type int is not present"
+  "message" : "Required request parameter 'page' for method parameter type int is not present"
 }</code></pre>
 </div>
 </div>
@@ -480,6 +481,58 @@ Content-Length: 119
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="_404_not_found_2">2.3. 404 NOT FOUND</h3>
+<div class="listingblock">
+<div class="title">http-request</div>
+<div class="content">
+<pre class="prettyprint highlight nowrap"><code data-lang="http">GET /v1/users/search?page=1&amp;size=10&amp;class1=%EC%84%9C%EC%9A%B8%EC%8B%9C&amp;type=%EA%B5%90%EC%9C%A1%EA%B3%84 HTTP/1.1
+Content-Type: application/json;charset=UTF-8
+Host: localhost:8080</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">http-response</div>
+<div class="content">
+<pre class="prettyprint highlight nowrap"><code data-lang="http">HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+Content-Length: 55
+
+{
+  "status" : 404,
+  "message" : "USER_NOT_FOUND"
+}</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 8. response-fields</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>status</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Number</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">상태 코드</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>message</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">에러 메세지</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </div>
